@@ -4,11 +4,12 @@ import java.util.ArrayList;
 public class Model {
 
     // Game settings
-    int speedMS = 200; //speed of the snake in milliseconds.
-    int numApples = 5; // Number of apples on the board
+    int speedMS = 200; //speed of the snake in milliseconds. Default is 200ms.
+    int numApples = 5; // Number of apples on the board, default is 5.
     static final int SIZE = 12; // Board size, default is 12 -> 12x12.
+    static final int TILE_SIZE = 42; // Pixels per tile. Default is 42 pixels.
     final int startLength = 2; // Snake starting length. If other than 2, add the tiles to snaketiles.
-    char direction = 'R'; // Starting direction. Can be changed before clicking start also.
+    char direction = 'R'; // Starting direction. Can be changed before clicking start also. Default is Right.
     
     GUI gui;
     int foodEaten = 0;

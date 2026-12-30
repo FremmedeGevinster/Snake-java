@@ -10,7 +10,7 @@ public class GUI implements ActionListener {
     volatile boolean restartRequested = false;
 
     static final int SIZE = Model.SIZE;       // Tiles per side
-    static final int TILE_SIZE = 42;  // Pixels per tile
+    static final int TILE_SIZE = Model.TILE_SIZE;  // Pixels per tile
 
     // What a tile can contain:
     static final char EMPTY = ' ';

@@ -45,7 +45,8 @@ The gameplay settings are in `Model.java`:
 | --- | --- |
 | Speed | `speedMS`, the time between moves in milliseconds. A lower number makes the snake faster, default 200 (ms) |
 | Apples generated | `numApples`, How many apples are on the board at once. The default is 5. |
-| Board Size | `SIZE`,How big the board is. The default is 12 -> 12x12 tiles. |
+| Board Size | `SIZE`, How big the board is. The default is 12 -> 12x12 tiles. |
+| Tile Size |`TILE_SIZE`, How big each tile is (pixels). Default is 42 pixels. Needs changing for a big board size to minimize the size of the window.
 | Starting length | `startLength`, The number of snake tiles placed when a game begins, default 2 |
 | Starting direction | `'U'`, `'D'`, `'L'` or `'R'` for up, down, left or right |
 
