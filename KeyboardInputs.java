@@ -10,17 +10,21 @@ public class KeyboardInputs implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        switch (e.getKeyChar()) {
+        switch (e.getKeyCode()) {
             case KeyEvent.VK_W:
+            case KeyEvent.VK_UP:
             gui.direction = 'U';
             break;
             case KeyEvent.VK_A:
+            case KeyEvent.VK_LEFT:
             gui.direction = 'L';
             break;
             case KeyEvent.VK_S:
+            case KeyEvent.VK_DOWN:
             gui.direction = 'D';
             break;
             case KeyEvent.VK_D:
+            case KeyEvent.VK_RIGHT:
             gui.direction = 'R';
             break;
         }

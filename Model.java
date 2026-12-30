@@ -3,32 +3,55 @@ import java.util.ArrayList;
 
 public class Model {
 
+    // Game settings
+    int speedMS = 200; //speed of the snake in milliseconds.
+    int numApples = 5; // Number of apples on the board
+    static final int SIZE = 12; // Board size, default is 12 -> 12x12.
+    final int startLength = 2; // Snake starting length. If other than 2, add the tiles to snaketiles.
+    char direction = 'R'; // Starting direction. Can be changed before clicking start also.
+    
     GUI gui;
-    final int startLength = 2; // if other than 2, remember to add the tiles to snaketiles.
     int foodEaten = 0;
     boolean isRunning = false;
     Thread running;
-    int speedMS = 500; //speed of the snake in milliseconds.
-    char direction = 'R';
     int headRow, headCol, tailRow, tailCol;
+    int middle = gui.SIZE / 2 - 1;
     ArrayList<JLabel> snaketiles = new ArrayList<>(); // Holds the snake-tiles.
 
     Model(GUI g) {
         gui = g;
         direction = g.direction;
-        // adding the starting snake:
-        gui.addSnake(5, 5); gui.addSnake(5, 4);
-        headRow = 5; headCol = 5; tailRow = 5; tailCol = 4;
+        // Adding starting snake:
+        gui.addSnake(middle, middle); gui.addSnake(middle, middle - 1);
+        headRow = middle; headCol = middle; tailRow = middle; tailCol = middle - 1;
         
     }
 
-    void generateApples() { // Makes 10 apples at random location (not duplicate and not on snake).
-        for (int i = 0; i < 10; i++) {
-            int row = ranGen(0,11);
-            int col = ranGen(0,11);
+    void resetGame() {
+        direction = 'R';
+        // Adding starting snake
+        gui.addSnake(middle, middle); gui.addSnake(middle, middle - 1);
+        headRow = middle; headCol = middle; tailRow = middle; tailCol = middle - 1;
+        foodEaten = 0;
+        generateApples();
+    }
+
+    void generateApples() { // Makes 5 apples at random location (not duplicate and not on snake).
+        int slots = 0;
+        for (int row = 0; row < gui.SIZE; row++) {
+            for (int col = 0; col < gui.SIZE; col++) {
+                if (!gui.isApple(row, col) && !gui.isSnake(row, col)) {
+                    slots++;
+                }
+            }
+        }
+        int amount = Math.min(numApples, slots);
+        for (int i = 0; i < amount; i++) {
+            int row = ranGen(0,SIZE-1);
+            int col = ranGen(0,SIZE-1);
             while (gui.isApple(row, col) || gui.isSnake(row, col)) {
-                row = ranGen(0,11);
-                col = ranGen(0,11);
+                row = ranGen(0,SIZE-1);
+                col = ranGen(0,SIZE-1);
             }
             gui.addApple(row, col);
         }
@@ -110,8 +133,8 @@ public class Model {
 
     int[] findtile(JLabel tile) { // Finds the row and col of a tile:
         int[] temp = new int[2];
-        for (int row = 0; row < 12; row++) {
-            for (int col = 0; col < 12; col++) {
+        for (int row = 0; row < SIZE; row++) {
+            for (int col = 0; col < SIZE; col++) {
                 if (tile == gui.tiles[row][col]) {
                     temp[0] = row; temp[1] = col;
                 }
@@ -121,11 +144,11 @@ public class Model {
     }
 
     void addNewApple() { // adds one random apple on the map:
-        int row = ranGen(0,11);
-        int col = ranGen(0,11);
+        int row = ranGen(0,SIZE-1);
+        int col = ranGen(0,SIZE-1);
         while (gui.isApple(row, col) || gui.isSnake(row, col)) {
-            row = ranGen(0,11);
-            col = ranGen(0,11);
+            row = ranGen(0,SIZE-1);
+            col = ranGen(0,SIZE-1);
         }
         gui.addApple(row, col);
     }

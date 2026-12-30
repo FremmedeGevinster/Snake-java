@@ -7,29 +7,29 @@ public class Control {
     Control() {
         gui = new GUI();
         model = new Model(gui);
+        gui.model = model;
     }
 
-    void start() { // Starting game
-        model.generateApples(); //generating 10 apples, random location
+    void start() { // Runs for as long as the window is open
         gui.updateLength(2);
-
-        while (!model.isRunning) { // Checks if start-button is pressed:
-            model.isRunning = gui.isRunningGUI;
+        model.generateApples();
+        while (true) {
+            
             try {
-                Thread.sleep(1);
-            } catch (Exception e) {
-                e.printStackTrace();
+                Thread.sleep(model.isRunning ? model.speedMS : 50);
+            } catch (InterruptedException e) {
+                return;
             }
-        }
-        model.isRunning = gui.isRunningGUI;
-        model.running = new Thread(); // Starting game thread:
-        gameSpeed = model.speedMS; // speed of the snake, is modified in "Model.java"
-        while(model.isRunning) {
-            try {
-                Thread.sleep(gameSpeed);
-            } catch (Exception e) {System.out.println("Interrupted!");}
-            move();
 
+            if (gui.restartRequested) {
+                gui.restartRequested = false;
+                gui.resetBoard();
+                gui.direction = 'R';
+                model.resetGame();
+                gui.updateLength(2);
+            } else if (model.isRunning) {
+                move();
+            }
         }
     }
 
