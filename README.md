@@ -12,11 +12,11 @@ The original game was written without AI. In the 2026 update, I used AI for the 
 
 ## Run it
 
-You need a Java Development Kit (JDK).
-
-Then, from the project folder:
+You need Git and a Java Development Kit (JDK).
 
 ```bash
+git clone https://github.com/FremmedeGevinster/Snake-java.git
+cd Snake-java
 javac *.java
 java Main
 ```
