@@ -10,7 +10,8 @@ public class KeyboardInputs implements KeyListener {
 
     @Override
     public void keyPressed(KeyEvent e) {
-        switch (e.getKeyCode()) {
+        if (gui.model.isRunning) {
+            switch (e.getKeyCode()) {
             case KeyEvent.VK_W:
             case KeyEvent.VK_UP:
             gui.direction = 'U';
@@ -28,6 +29,8 @@ public class KeyboardInputs implements KeyListener {
             gui.direction = 'R';
             break;
         }
+        }
+        
     }
 
     @Override
